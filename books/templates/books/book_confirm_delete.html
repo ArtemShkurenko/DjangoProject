@@ -1,0 +1,29 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Видалення книги{% endblock %}
+
+{% block content %}
+
+<h2>Видалення книги</h2>
+
+<p>
+    Ти дійсно бажаєшь видалити книгу?
+    <strong>{{ object.title }}</strong>?
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Так
+    </button>
+
+    <a href="{% url 'books:book_detail' object.pk %}"
+       class="btn btn-secondary">
+        Відміна
+    </a>
+
+</form>
+
+{% endblock %}

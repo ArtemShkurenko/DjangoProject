@@ -1,0 +1,46 @@
+{% extends 'books/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h1>{{ book.title }}</h1>
+
+        <hr>
+
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+
+        <p><strong>Категорія:</strong> {{ book.category.name }}</p>
+
+        <p><strong>Ціна:</strong> {{ book.price }} грн.</p>
+
+        <p><strong>Кількість:</strong> {{ book.stock }}</p>
+
+        <h5>Опис:</h5>
+
+        <p>{{ book.description }}</p>
+
+        <a href="{% url 'books:book_update' book.pk %}"
+           class="btn btn-warning">
+            Редагувати
+        </a>
+
+        <a href="{% url 'books:book_delete' book.pk %}"
+           class="btn btn-danger">
+            Видалити
+        </a>
+
+        <a href="{% url 'books:book_list' %}"
+           class="btn btn-secondary">
+            Повернутись
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

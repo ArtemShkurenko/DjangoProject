@@ -1,0 +1,156 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Каталог книг{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Каталог книг</h1>
+
+<a href="{% url 'books:book_create' %}"
+   class="btn btn-success mb-3">
+    Додати книгу
+</a>
+
+<form method="get" class="row mb-4">
+
+    <div class="col-md-5">
+        <input type="text"
+               name="q"
+               class="form-control"
+               placeholder="Назва або автор"
+               value="{{ request.GET.q }}">
+    </div>
+
+    <div class="col-md-4">
+        <select name="category" class="form-select">
+
+            <option value="">Всі категорії</option>
+
+            {% for category in categories %}
+                <option value="{{ category.slug }}"
+                    {% if request.GET.category == category.slug %}
+                        selected
+                    {% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">
+            Знайти
+        </button>
+
+        <a href="{% url 'books:book_list' %}"
+           class="btn btn-secondary">
+            Скинути
+        </a>
+    </div>
+
+</form>
+
+
+<div class="row">
+
+    {% for book in books %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ book.title }}
+                    </h5>
+
+                    <p>Автор: {{ book.author }}</p>
+
+                    <p>Ціна: {{ book.price }} грн.</p>
+
+                    <p>Категорія: {{ book.category.name }}</p>
+
+                    <p>Залишок: {{ book.stock }}</p>
+
+                    <a href="{% url 'books:book_detail' book.pk %}"
+                       class="btn btn-primary">
+                        Докладніше
+                    </a>
+
+                    <a href="{% url 'books:book_update' book.pk %}"
+                       class="btn btn-warning">
+                        Змінити
+                    </a>
+                    <a href="{% url 'books:book_delete' book.pk %}"
+                       class="btn btn-danger">
+                       Видалити
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>Книгу не знайдено.</p>
+
+    {% endfor %}
+
+</div>
+
+
+<nav>
+
+    <ul class="pagination">
+
+        {% if page_obj.has_previous %}
+
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page=1&q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}">
+                    1
+                </a>
+            </li>
+
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}">
+                    Назад
+                </a>
+            </li>
+
+        {% endif %}
+
+        <li class="page-item active">
+            <span class="page-link">
+                {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </span>
+        </li>
+
+        {% if page_obj.has_next %}
+
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}">
+                    Далі
+                </a>
+            </li>
+
+            <li class="page-item">
+                <a class="page-link"
+                   href="?page={{ page_obj.paginator.num_pages }}&q={{ request.GET.q|urlencode }}&category={{ request.GET.category|urlencode }}">
+                    Остання
+                </a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endblock %}

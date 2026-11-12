@@ -1,0 +1,32 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Книга{% endblock %}
+
+{% block content %}
+
+<h1>
+    {% if object %}
+        Редагування книги
+    {% else %}
+        Додавання книги
+    {% endif %}
+</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Зберегти
+    </button>
+
+    <a href="{% url 'books:book_list' %}"
+       class="btn btn-secondary">
+        Відміна
+    </a>
+
+</form>
+
+{% endblock %}
