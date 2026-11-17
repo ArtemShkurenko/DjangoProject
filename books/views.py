@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .forms import BookForm
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 
 # Create your views here.
 from django.views.generic import (
@@ -56,20 +57,33 @@ class BookDetailView(DetailView):
     context_object_name = 'book'
 
 
-class BookCreateView(CreateView):
+class BookCreateView(
+    LoginRequiredMixin,
+    PermissionRequiredMixin,
+    CreateView):
     model = Book
     form_class = BookForm
     template_name = 'books/book_form.html'
     success_url = reverse_lazy('books:book_list')
 
+    permission_required = 'books.add_book'
 
-class BookUpdateView(UpdateView):
+
+class BookUpdateView(LoginRequiredMixin,
+    PermissionRequiredMixin,
+    UpdateView):
     model = Book
     form_class = BookForm
     template_name = 'books/book_form.html'
     success_url = reverse_lazy('books:book_list')
 
-class BookDeleteView(DeleteView):
+    permission_required = 'books.change_book'
+
+class BookDeleteView(LoginRequiredMixin,
+    PermissionRequiredMixin,
+    DeleteView):
     model = Book
     template_name = 'books/book_confirm_delete.html'
     success_url = reverse_lazy('books:book_list')
+
+    permission_required = 'books.delete_book'
