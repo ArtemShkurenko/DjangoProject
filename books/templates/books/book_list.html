@@ -87,6 +87,13 @@
                        class="btn btn-danger">
                        Видалити
                     </a>
+                    <form method="post" action="{% url 'orders:cart_add' book.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn btn-success">
+                          До кошика
+                         </button>
+                    </form>
 
                 </div>
 

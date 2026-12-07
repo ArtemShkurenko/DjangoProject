@@ -1,0 +1,17 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Дякую за замовлення!</h2>
+
+    <p>Платіж обробляється. Статус замовлення можна перевірити в особистому кабінеті.</p>
+
+    <a href="{% url 'books:book_list' %}" class="btn btn-primary">
+        Повернутися до каталогу
+    </a>
+
+</div>
+
+{% endblock %}

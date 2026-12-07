@@ -1,0 +1,22 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Оформлення замовлення</h2>
+
+    <p>Кількість товарів: {{ cart|length }}</p>
+
+    <h4>Всього: {{ cart.get_total_price }} грн</h4>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">
+            Перейти до оплати
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

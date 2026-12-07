@@ -23,6 +23,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-key')
 
+STRIPE_PUBLIC_KEY = os.getenv('STRIPE_PUBLIC_KEY')
+
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY')
+
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = os.getenv(
@@ -47,6 +51,7 @@ INSTALLED_APPS = [
     'books',
     'accounts',
     'debug_toolbar',
+    'orders'
 ]
 
 MIDDLEWARE = [
@@ -195,3 +200,5 @@ LOGGING = {
         },
     },
 }
+
+DEFAULT_FROM_EMAIL = 'bookshop@example.com'

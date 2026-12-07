@@ -1,0 +1,14 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Помилка оплати</h2>
+    <p>Не вдалося створити платіжну сесію </p>
+    <p>Спробуйте ще раз пізніше.</p>
+
+    <a href="{% url 'orders:cart_detail' %}"
+       class="btn btn-primary">
+        Повернутися до кошика
+    </a>
+</div>
+{% endblock %}

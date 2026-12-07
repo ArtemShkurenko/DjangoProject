@@ -1,0 +1,64 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Кошик покупок</h2>
+
+    {% if cart|length > 0 %}
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Книга</th>
+                    <th>Ціна</th>
+                    <th>Кількість</th>
+                    <th>Сума</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in cart %}
+                <tr>
+                    <td>{{ item.book.title }}</td>
+                    <td>{{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.total_price }}</td>
+
+                    <td>
+                        <form method="post"
+                              action="{% url 'orders:cart_remove' item.book.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-danger btn-sm">
+                                Видалити
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4>Итого: {{ cart.get_total_price }} грн</h4>
+
+        <form method="post" action="{% url 'orders:cart_clear' %}">
+            {% csrf_token %}
+            <button class="btn btn-secondary">Очистити кошик</button>
+        </form>
+
+        <a href="{% url 'orders:checkout' %}"
+           class="btn btn-success mt-3">
+            Оформити замовлення
+        </a>
+
+    {% else %}
+
+        <p>Кошик пустий</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

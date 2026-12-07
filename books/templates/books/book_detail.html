@@ -41,6 +41,26 @@
 
     </div>
 
+    <form method="post"
+      action="{% url 'orders:cart_add' book.id %}">
+
+    {% csrf_token %}
+
+    <label>Кількість:</label>
+
+    <input type="number"
+           name="quantity"
+           value="1"
+           min="1"
+           class="form-control"
+           style="width: 100px;">
+
+    <button type="submit" class="btn btn-success mt-2">
+        Добавити у корзину
+    </button>
+
+</form>
+
 </div>
 
 {% endblock %}
